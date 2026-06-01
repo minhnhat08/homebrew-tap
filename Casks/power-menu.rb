@@ -4,10 +4,10 @@ cask "power-menu" do
 
   url "https://github.com/minhnhat08/power-menu/releases/download/v#{version}/PowerMenu.app.zip"
   name "PowerMenu"
-  desc "Menu-bar control panel for macOS AC-power timers"
+  desc "Menu-bar control panel for AC-power timers"
   homepage "https://github.com/minhnhat08/power-menu"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "PowerMenu.app"
 
@@ -29,14 +29,12 @@ cask "power-menu" do
       </plist>
     XML
     system_command "/bin/launchctl",
-                   args: ["bootout", "gui/#{Process.uid}", plist],
+                   args:         ["bootout", "gui/#{Process.uid}", plist],
                    must_succeed: false
     system_command "/bin/launchctl", args: ["bootstrap", "gui/#{Process.uid}", plist]
   end
 
   uninstall launchctl: "com.minhnhat.powermenu"
 
-  zap trash: [
-    "~/Library/LaunchAgents/com.minhnhat.powermenu.plist",
-  ]
+  zap trash: "~/Library/LaunchAgents/com.minhnhat.powermenu.plist"
 end
